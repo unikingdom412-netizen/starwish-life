@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="星願人生" />
+  <title>星願人生：輪迴棋譜</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="assets/hero-girl.jpg" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 角色選擇畫面 -->
+    <section id="screen-select" class="screen active">
+      <header class="title-header">
+        <div class="badge-retro">ORIGINAL EDITION</div>
+        <h1>星願人生：輪迴棋譜</h1>
+        <p class="subtitle">大富翁棋盤 × 職業養成 × 卡牌對戰</p>
+      </header>
+
+      <div id="reincarnation-banner" class="reincarnation-banner hidden">
+        <span>✨ 第 <strong id="select-gen">1</strong> 世輪迴</span>
+        <span>星願點數：<strong id="select-star">0</strong></span>
+      </div>
+
+      <div class="hero-cards" id="hero-list"></div>
+
+      <div class="select-footer">
+        <button id="btn-continue" class="btn-secondary hidden">繼續上次進度</button>
+        <p class="ios-tip">💡 iPhone 用戶可點 Safari「分享 → 加入主畫面」以全螢幕遊玩</p>
+      </div>
+    </section>
+
+    <!-- 主遊戲畫面（棋盤） -->
+    <section id="screen-game" class="screen">
+      <!-- 頂部狀態欄 -->
+      <header class="hud-top">
+        <div class="hud-profile">
+          <img id="hud-avatar" src="" alt="主角" class="hud-avatar" />
+          <div class="hud-info">
+            <div class="hud-name-row">
+              <span id="hud-name" class="hud-name">小嵐</span>
+              <span id="hud-career" class="hud-career">見習生</span>
+              <span id="hud-level" class="hud-level">Lv.1</span>
+            </div>
+            <div class="hp-bar-wrap">
+              <div id="hud-hp-bar" class="hp-bar-fill"></div>
+              <span id="hud-hp-text" class="hp-bar-text">100 / 100</span>
+            </div>
+          </div>
+        </div>
+        <div class="hud-meta">
+          <div class="meta-pill">💰 <span id="hud-gold">600</span></div>
+          <div class="meta-pill">🎂 <span id="hud-age">18</span>歲</div>
+          <div class="meta-pill">🌀 第<span id="hud-gen">1</span>世</div>
+        </div>
+      </header>
+
+      <!-- 四維屬性列 -->
+      <div class="stats-strip">
+        <div class="stat-chip">⚔️ 攻 <span id="stat-atk">12</span></div>
+        <div class="stat-chip">📖 智 <span id="stat-int">10</span></div>
+        <div class="stat-chip">✨ 魅 <span id="stat-cha">12</span></div>
+        <div class="stat-chip">🔥 勇 <span id="stat-brv">12</span></div>
+      </div>
+
+      <!-- 6x6 環狀棋盤 -->
+      <main class="board-container">
+        <div id="board-grid" class="board-grid">
+          <!-- 中央事件面板 -->
+          <div class="board-center">
+            <div id="dice-display" class="dice-box">🎲</div>
+            <div id="event-log" class="event-log">
+              點擊下方「擲骰前進」開始你的星願人生！
+            </div>
+            <button id="btn-reincarnate-now" class="btn-reincarnate hidden">🌟 開啟星願輪迴</button>
+          </div>
+        </div>
+      </main>
+
+      <!-- 底部操作列 -->
+      <footer class="hud-bottom">
+        <button id="btn-roll" class="btn-roll">🎲 擲骰前進</button>
+        <div class="action-row">
+          <button id="btn-career" class="btn-nav">💼 轉職</button>
+          <button id="btn-deck" class="btn-nav">🃏 牌組</button>
+          <button id="btn-reset" class="btn-nav">🔄 重開</button>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 卡牌戰鬥畫面 -->
+    <section id="screen-battle" class="screen">
+      <header class="battle-header">
+        <span class="battle-tag">⚔️ 遭遇挑戰</span>
+        <span id="battle-turn" class="battle-turn">第 1 回合</span>
+      </header>
+
+      <div class="battle-arena">
+        <!-- 敵方區 -->
+        <div class="combatant enemy-side">
+          <div class="combatant-visual" id="enemy-visual"></div>
+          <div class="combatant-info">
+            <div class="combatant-name" id="enemy-name">怠惰史萊姆王</div>
+            <div class="hp-bar-wrap enemy-hp">
+              <div id="enemy-hp-bar" class="hp-bar-fill enemy-fill"></div>
+              <span id="enemy-hp-text" class="hp-bar-text">65 / 65</span>
+            </div>
+            <div id="enemy-status" class="status-tags"></div>
+          </div>
+        </div>
+
+        <!-- 戰鬥訊息 -->
+        <div id="battle-log" class="battle-log">戰鬥開始！選擇手牌發動攻勢！</div>
+
+        <!-- 我方區 -->
+        <div class="combatant player-side">
+          <img id="battle-player-img" src="" alt="我方" class="player-battle-avatar" />
+          <div class="combatant-info">
+            <div class="combatant-name">
+              <span id="battle-player-name">小嵐</span>
+              <span id="player-shield-badge" class="shield-badge hidden">🛡️ 0</span>
+            </div>
+            <div class="hp-bar-wrap">
+              <div id="battle-hp-bar" class="hp-bar-fill"></div>
+              <span id="battle-hp-text" class="hp-bar-text">100 / 100</span>
+            </div>
+            <div class="energy-row">
+              ⚡ 行動能量：<span id="battle-energy">3 / 3</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手牌區 -->
+      <div class="hand-area">
+        <div id="battle-hand" class="hand-cards"></div>
+        <button id="btn-end-turn" class="btn-end-turn">結束回合 ⏭️</button>
+      </div>
+    </section>
+
+    <!-- 彈窗 Modal（商店 / 轉職 / 牌組 / 輪迴 / 結果） -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="modal-title">視窗標題</h2>
+          <button id="modal-close" class="modal-close">✕</button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

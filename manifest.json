@@ -1,0 +1,17 @@
+{
+  "name": "星願人生：輪迴棋譜",
+  "short_name": "星願人生",
+  "description": "原創大富翁棋盤 × 人生養成 × 卡牌RPG網頁遊戲",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1a2238",
+  "theme_color": "#2b3a67",
+  "icons": [
+    {
+      "src": "assets/hero-girl.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
