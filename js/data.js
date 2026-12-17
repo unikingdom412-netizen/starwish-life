@@ -1,5 +1,5 @@
 // 遊戲核心靜態資料：角色、職業、棋盤、卡牌、怪物與隨機事件
-
+(() => {
 const HEROES = [
   {
     id: 'xiaolan',
@@ -325,3 +325,4 @@ const RANDOM_EVENTS = [
 ];
 
 window.GAME_DATA = { HEROES, CAREERS, CARDS, MONSTERS, BOARD_TILES, RANDOM_EVENTS };
+})();
